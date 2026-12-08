@@ -1,0 +1,68 @@
+name: Publish website and sync Medium
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.update.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install RSS parser dependencies
+        run: python3 -m pip install bleach==6.2.0 defusedxml==0.7.1
+      - name: Check Medium and save new entries
+        id: update
+        run: |
+          python3 sync_medium.py
+          if git diff --quiet -- notes.js; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+          else
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add notes.js
+            git commit -m 'Sync new Medium articles'
+            git push origin HEAD:main
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+  publish:
+    needs: sync
+    if: ${{ !cancelled() && (github.event_name == 'push' || (needs.sync.result == 'success' && (github.event_name == 'workflow_dispatch' || needs.sync.outputs.changed == 'true'))) }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - name: Build article pages
+        run: |
+          python3 build_articles.py
+          mkdir -p _site
+          cp index.html research.html writing.html experiments.html professional.html style.css notes.js knowledge.js CNAME .nojekyll _site/
+          cp -r assets articles _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
+        id: deployment
