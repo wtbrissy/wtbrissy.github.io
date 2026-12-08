@@ -12,3 +12,6 @@ Use the separately supplied offline Content Editor. Fetch the latest notes.js fr
 Set the custom domain in Pages first. For @, four A records: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153. For www, CNAME wtbrissy.github.io. Preserve unrelated DNS records. Enable HTTPS after verification.
 
 GitHub Actions scheduled workflows may be disabled after 60 days without repository activity. Check Actions occasionally.
+
+## Online editor
+Visit https://winstonliang.com/admin/. Use a fine-grained GitHub token for this repository only, Contents read/write, limited expiry. Enter it only in your own editor, never in chat or code. Token stays in the tab's memory. Drafts are local JSON downloads, and explicit image uploads are public immediately. Publishing checks the latest notes and refuses stale updates. GitHub Actions rebuilds the site. This uses token authorization rather than OAuth SSO.
