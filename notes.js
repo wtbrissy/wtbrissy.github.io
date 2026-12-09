@@ -264,20 +264,5 @@ window.WL_NOTES = [
       "dad-training",
       "data"
     ]
-  },
-  {
-    "cat": "writing",
-    "topic": "test",
-    "title": "test",
-    "date": "9 December 2026",
-    "status": "Essay",
-    "summary": "sdfad",
-    "id": "test-40a66fda",
-    "links": [],
-    "articleHtml": "<p>dsfasd</p>",
-    "body": "Content edited on personal website.",
-    "sortDate": "2026-12-09",
-    "year": "2026",
-    "shortDate": "09 Dec"
   }
 ];
