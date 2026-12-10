@@ -264,5 +264,29 @@ window.WL_NOTES = [
       "dad-training",
       "data"
     ]
+  },
+  {
+    "id": "medium-19f94f91f5dc",
+    "cat": "writing",
+    "title": "199 Weeks on Strava. Why I Suddenly Want to Stop.",
+    "topic": "AI & Technology",
+    "date": "10 December 2026",
+    "shortDate": "10 Dec",
+    "sortDate": "2026-12-10",
+    "year": "2026",
+    "status": "Medium RSS preview",
+    "summary": "On the KPI-ification of everyday life and how we gradually drift away from why we started. Continue reading on Medium »",
+    "body": "RSS preview only. Read the original on Medium for the complete article.",
+    "url": "https://medium.com/@winston.liang/199-weeks-on-strava-why-i-suddenly-want-to-stop-19f94f91f5dc",
+    "links": [],
+    "articleHtml": "<p><em>RSS preview only. Read the original on Medium for the complete article.</em></p><div><p><a href=\"https://medium.com/@winston.liang/199-weeks-on-strava-why-i-suddenly-want-to-stop-19f94f91f5dc?source=rss-cee405c4d5db------2\"><img src=\"https://cdn-images-1.medium.com/max/2600/0*Rqw-c_WOxEsPPwE-\" width=\"4896\"></a></p><p>On the KPI-ification of everyday life and how we gradually drift away from why we started.</p><p><a href=\"https://medium.com/@winston.liang/199-weeks-on-strava-why-i-suddenly-want-to-stop-19f94f91f5dc?source=rss-cee405c4d5db------2\">Continue reading on Medium »</a></p></div>",
+    "mediumPostId": "19f94f91f5dc",
+    "mediumTags": [
+      "mindfulness",
+      "self-improvement",
+      "social-media",
+      "technology",
+      "psychology"
+    ]
   }
 ];
