@@ -1,46 +1,15 @@
-name: Publish website and sync Medium
+name: Publish GitHub profile redirect
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: '17 */6 * * *'
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
   group: pages
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
-  sync:
-    if: github.event_name == 'schedule'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    outputs:
-      changed: ${{ steps.update.outputs.changed }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-      - name: Install RSS parser dependencies
-        run: python3 -m pip install bleach==6.2.0 defusedxml==0.7.1
-      - name: Check Medium and save new entries
-        id: update
-        run: |
-          python3 sync_medium.py
-          if git diff --quiet -- notes.js; then
-            echo 'changed=false' >> "$GITHUB_OUTPUT"
-          else
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add notes.js
-            git commit -m 'Sync new Medium articles'
-            git push origin HEAD:main
-            echo 'changed=true' >> "$GITHUB_OUTPUT"
-          fi
   build:
-    needs: sync
-    if: ${{ !cancelled() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || (needs.sync.result == 'success' && needs.sync.outputs.changed == 'true')) }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -50,15 +19,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
           persist-credentials: false
-      - name: Build article pages
+      - name: Build redirect-only website
         run: |
-          python3 build_articles.py
           mkdir -p _site
-          cp index.html research.html writing.html experiments.html professional.html style.css notes.js knowledge.js CNAME .nojekyll _site/
-          cp -r assets articles admin _site/
+          cp redirect/index.html _site/index.html
+          cp redirect/index.html _site/404.html
+          cp CNAME .nojekyll _site/
           test -s _site/index.html
+          test -s _site/404.html
+          grep -q 'https://github.com/wtbrissy' _site/index.html
+          test "$(find _site -maxdepth 1 -type f | wc -l)" -eq 4
       - name: Set unique artifact name
         id: artifact
         run: echo "name=github-pages-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"

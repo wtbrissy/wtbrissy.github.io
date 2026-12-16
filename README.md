@@ -1,4 +1,14 @@
-# Winston Liang — personal website (V16)
+# Winston Liang — archived personal website
+
+The live personal site at [winstonliang.com](https://winstonliang.com) now redirects to [Winston Liang's GitHub profile](https://github.com/wtbrissy). The domain, repository, original pages, articles, and source code are retained.
+
+## Current deployment
+
+GitHub Pages publishes only `redirect/index.html` as both the homepage and the fallback `404.html`, plus the existing `CNAME` and `.nojekyll`. The scheduled Medium ingestion and previous public site build are no longer active. All website and publishing code remains in this repository for future restoration.
+
+A snapshot before retirement is available on branch `archive/personal-website-2026-12-16`. To restore the previous website, review that branch's workflow and restore it on the default branch; retain the existing domain configuration.
+
+## Historical documentation (inactive)
 
 Public content: index.html, notes.js, knowledge.js, style.css, assets and articles. Six author-owned essays imported from Medium, academic work and project archive. Homepage uses original SVG illustrations in place of unverified reference images.
 
